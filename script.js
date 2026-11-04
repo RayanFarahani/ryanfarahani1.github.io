@@ -114,11 +114,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==================== TYPING EFFECT ====================
     const typedElement = document.getElementById('typedText');
     const titles = [
-        'Digital Transformation.',
-        'Data Analysis.',
-        'Workflow Automation.',
-        'Power Platform.',
-        'AI Systems.'
+        'Power BI Reporting.',
+        'Data Validation.',
+        'User Acceptance Testing.',
+        'Process Improvement.',
+        'Workflow Automation.'
     ];
     let titleIndex = 0;
     let charIndex = 0;

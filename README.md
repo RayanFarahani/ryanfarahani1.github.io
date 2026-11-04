@@ -1,6 +1,6 @@
 # ryanfarahani1.github.io
 
-Personal portfolio website for **Rayan Farahani** (Business Analyst · Power Platform & AI automation).  
+Personal portfolio website for **Ryan Farahani** (Business Solutions Analyst · Power BI, SQL & UAT).  
 Live site: `https://rayanfarahani.com/` (GitHub Pages: `https://ryanfarahani1.github.io/`)
 
 ## Highlights
