@@ -5,10 +5,11 @@ Live site: `https://rayanfarahani.com/` (GitHub Pages: `https://ryanfarahani1.gi
 
 ## Highlights
 
-- **Fast, single-page** portfolio (HTML/CSS/JS) deployed via GitHub Pages
-- **Interactive demos section** linking to deployed AI projects (Hugging Face Spaces)
+- **Fast, single-page** portfolio (plain HTML/CSS/JS, no build step) deployed via GitHub Pages
+- **Interactive sections**: find the bad records, compare council finances, guess the churn rate, explore sales by state
+- **Design notes** switch that shows the 12-column grid and the reasoning behind each section
 - **Automation + analytics positioning** aligned with Rayan’s LinkedIn (Power BI, Power Automate, n8n, Python/SQL, applied AI)
-- **Responsive UI** with accessibility basics (skip link, ARIA labels)
+- **Responsive UI** with accessibility basics (skip link, keyboard control, reduced motion)
 
 ## Tech stack
 

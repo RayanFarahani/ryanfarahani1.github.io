@@ -1,1639 +1,213 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ryan Farahani | Business Solutions Analyst · Power BI, SQL &amp; UAT</title>
-  <meta name="description" content="Ryan Farahani, Business Solutions Analyst in Sydney, NSW. Power BI, SQL, User Acceptance Testing, data validation, process improvement and automation. Master of Information Technology, UNSW.">
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjM2I4MmY2Ii8+PHRleHQgeD0iNTAiIHk9IjcwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjYwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlIvPC90ZXh0Pjwvc3ZnPg==">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Farahani, Business Solutions Analyst in Sydney</title>
+  <meta name="description" content="Ryan Farahani is a business solutions analyst in Sydney working in Power BI, SQL, data validation and user acceptance testing. Find three bad records and fix the report.">
+  <meta name="theme-color" content="#ff8345">
+  <link rel="canonical" href="https://rayanfarahani.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rayanfarahani.com/">
+  <meta property="og:title" content="Ryan Farahani, Business Solutions Analyst in Sydney">
+  <meta property="og:description" content="I help teams trust their numbers. This report has three bad records in it. Can you find them?">
+  <meta property="og:image" content="https://rayanfarahani.com/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff8345'/%3E%3Cpath fill='%2317130f' d='M5 6h22v5H5zM5 14h9v5H5zM5 22h15v5H5z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <link rel="stylesheet" href="style.css">
-  
-  <style>
-    /* =========================================
-       FORCE PERMANENT DARK BACKGROUND
-       ========================================= */
-    :root, body, html {
-      --bg-primary: #0f172a !important;
-      --bg-secondary: #1e293b !important;
-      --bg-tertiary: #334155 !important;
-      --text-primary: #ffffff !important;
-      --text-secondary: #e2e8f0 !important;
-      --text-tertiary: #cbd5e1 !important;
-      background-color: #0f172a !important;
-      color: #ffffff !important;
-    }
-
-    /* Dark background text */
-    .hero-description, .about-text p, .demo-block-desc, .section-subtitle, .fd-instructions-note {
-      color: #cbd5e1 !important;
-      font-size: 1rem !important;
-      line-height: 1.7 !important;
-    }
-
-    /* =========================================
-       BRIGHT CARDS (Skills, Projects, Stats)
-       ========================================= */
-    .skill-card, .project-card, .stats-bar {
-      background-color: #ffffff !important;
-      border: 1px solid #e2e8f0 !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
-    }
-
-    /* Bright Card Titles (Dark Text) */
-    .skill-card h3, .project-card h3, .skill-card-header h3, .project-info h3 {
-      color: #0f172a !important;
-    }
-
-    /* Bright Card Descriptions (Dark Text) */
-    p.skill-description, .project-info p {
-      color: #475569 !important;
-      font-weight: 500 !important;
-      line-height: 1.6 !important;
-    }
-
-    /* Stats Bar overrides */
-    .stat-number { color: #0f172a !important; }
-    .stat-suffix { color: #3b82f6 !important; }
-    .stat-label { color: #475569 !important; font-weight: 600 !important; }
-
-    /* Tags inside White Cards */
-    .skill-tags span, .project-tech span {
-      background-color: #f8fafc !important;
-      border: 1px solid #cbd5e1 !important;
-      color: #334155 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      padding: 6px 14px !important;
-      font-size: 0.85rem !important;
-      line-height: 1 !important;
-    }
-
-    /* Tag Spacing Fix (Fixes CTEs touching pgvector) */
-    .skill-tags, .project-tech {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 14px 10px !important; 
-    }
-
-    /* Logo Image Sizing */
-    .skill-tags span img {
-      width: 16px;
-      height: 16px;
-      object-fit: contain;
-      filter: none !important; 
-    }
-
-    /* Push the skill progress line down */
-    .skill-level {
-      margin-top: 32px !important;
-      background-color: #e2e8f0 !important;
-    }
-
-    /* =========================================
-       GRAY CARDS (Contact, Demos, About Details)
-       ========================================= */
-    .contact-card, .demo-card, .detail-card, .demo-instructions-box, .finger-drawer-wrap, .finger-drawer-instructions {
-      background: #1e293b !important;
-      border: 1px solid #334155 !important;
-    }
-    
-    .contact-card h3, .contact-card p, .demo-result, .demo-status, .detail-value {
-      color: #f1f5f9 !important;
-    }
-    
-    .detail-label {
-      color: #94a3b8 !important;
-    }
-
-    /* =========================================
-       LAYOUT OVERRIDES
-       ========================================= */
-    /* Force hero title onto a single line */
-    .hero-title-wrapper {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      white-space: nowrap !important;
-      align-items: center;
-      gap: 8px;
-    }
-    .hero-title-static, .hero-title-typed, .typed-cursor {
-      display: inline-block !important;
-      white-space: nowrap !important;
-    }
-    @media (max-width: 768px) {
-      .hero-title-wrapper {
-        justify-content: center !important;
-      }
-    }
-
-    /* Left Align Demo Sections */
-    #image-captioning, #finger-drawer, #docmind-demo {
-      display: block !important;
-      text-align: left !important;
-    }
-    .demo-block-title {
-      display: flex !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-    }
-    .demo-block-desc {
-      margin-left: 0 !important;
-      text-align: left !important;
-      max-width: 800px !important;
-    }
-
-    /* Demo instructions box */
-    .demo-instructions-box {
-      padding: 1rem;
-      border-radius: 8px;
-      margin-bottom: 40px !important; /* Increased space below instructions */
-      font-size: 0.9rem;
-    }
-    .demo-category-scroll {
-      max-height: 70px;
-      overflow-y: auto;
-      padding-right: 10px;
-      color: #cbd5e1;
-      opacity: 0.8;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      line-height: 1.6;
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <a class="skip" href="#start">Skip to content</a>
 
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <main>
+  <div class="hero" data-left="3">
+    <header class="top wrap">
+      <a class="name" href="#start" translate="no">Ryan Farahani</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="notes-toggle" aria-pressed="false">Design notes</button>
+    </header>
 
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <nav class="navbar" id="navbar" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo" aria-label="Ryan Farahani home">
-        <span class="logo-bracket">&lt;</span>Ryan<span class="logo-bracket">/&gt;</span>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-        <li><a href="#demos" class="nav-link" data-section="demos">Demos</a></li>
-        <li><a href="#projects" class="nav-link" data-section="projects">Work</a></li>
-        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">
-          <span></span><span></span><span></span>
-        </div>
+    <div id="start" class="opening wrap">
+      <h1>I help teams trust their numbers.</h1>
+      <div class="intro">
+        <p>Business solutions analyst in Sydney. Power BI, SQL, process improvement and user acceptance testing.</p>
+        <p class="actions"><a class="button" href="mailto:ryanhfarahani@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryanfarahani/">LinkedIn</a></p>
       </div>
+
+      <section class="game" aria-label="Find the bad records">
+        <div class="report">
+          <h2>Sales this week <small>sample data</small></h2>
+          <p class="total">$1,390</p>
+          <ul class="sums">
+            <li data-state="NSW"><span>NSW</span><i></i><b>$180</b></li>
+            <li data-state="VIC"><span>VIC</span><i></i><b>$190</b></li>
+            <li data-state="QLD"><span>QLD</span><i></i><b>$950</b></li>
+            <li data-state="WA"><span>WA</span><i></i><b>$70</b></li>
+          </ul>
+        </div>
+        <div class="records">
+          <p class="message" role="status">This report is wrong. Three of its records are bad: pick the ones you don’t trust.</p>
+          <ol>
+            <li><button type="button" data-row="0"><span>1041</span><span>Sydney</span><span class="state">NSW</span><span>3 × $40</span><span class="amount">$120</span></button></li>
+            <li><button type="button" data-row="1"><span>1042</span><span>Melbourne</span><span class="state">VIC</span><span>1 × $95</span><span class="amount">$95</span></button></li>
+            <li><button type="button" data-row="2"><span>1043</span><span>Perth</span><span class="state">QLD</span><span>2 × $55</span><span class="amount">$110</span></button></li>
+            <li><button type="button" data-row="3"><span>1044</span><span>Brisbane</span><span class="state">QLD</span><span>2 × $42</span><span class="amount">$840</span></button></li>
+            <li><button type="button" data-row="4"><span>1045</span><span>Perth</span><span class="state">WA</span><span>1 × $70</span><span class="amount">$70</span></button></li>
+            <li><button type="button" data-row="5"><span>1042</span><span>Melbourne</span><span class="state">VIC</span><span>1 × $95</span><span class="amount">$95</span></button></li>
+            <li><button type="button" data-row="6"><span>1046</span><span>Sydney</span><span class="state">NSW</span><span>2 × $30</span><span class="amount">$60</span></button></li>
+          </ol>
+          <button type="button" class="solve">Show me the answers</button>
+        </div>
+      </section>
+      <p class="note">The background is the status light. It moves from orange to green as errors go, so you can see the data is safe before you read a word.</p>
     </div>
-  </nav>
+  </div>
 
-  <main id="mainContent">
-    <section id="home" class="hero" aria-label="Introduction">
-      <div class="hero-bg-animation">
-        <div class="floating-shape shape-1"></div>
-        <div class="floating-shape shape-2"></div>
-        <div class="floating-shape shape-3"></div>
-        <div class="grid-bg"></div>
+  <section class="councils wrap" id="work">
+    <h2>Which council can pay its own way?</h2>
+    <div class="metrics" role="group" aria-label="Choose a measure">
+      <button type="button" data-metric="result" aria-pressed="true">Left over</button>
+      <button type="button" data-metric="own" aria-pressed="false">Without capital grants</button>
+      <button type="button" data-metric="margin" aria-pressed="false">Kept per dollar</button>
+      <button type="button" data-metric="staff" aria-pressed="false">Spent on staff</button>
+    </div>
+    <p class="finding" role="status">The Hills finished $196.4&nbsp;million ahead, on less than half of City of Sydney’s income.</p>
+    <ul class="bars" id="bars"></ul>
+    <p class="key"><span class="unit">Millions of dollars, 2024–25.</span> <span class="mark"></span> marks the year before.</p>
+    <div class="case">
+      <div><h3>The question</h3><p>Councils can look healthy because of one-off grants for building projects. I wanted to see who manages without them.</p></div>
+      <div><h3>What I did</h3><p>I put two years of financial statements for six Sydney councils into Power BI, then wrote a ten-page report on what the numbers mean.</p></div>
+      <div><h3>What it showed</h3><p>Parramatta needs steadier income. Its “other income” fell by $64.7&nbsp;million in a year, and grants hid the gap.</p></div>
+    </div>
+    <p class="source"><a href="https://github.com/RayanFarahani/PowerBI_NSW_Councils_Financial_report">Open the Power BI project</a> Dollar figures in that file are in thousands.</p>
+    <p class="note">One question, one chart. The thin line is last year, which saves a second chart. Orange only ever means wrong, falling or below zero.</p>
+  </section>
+
+  <section class="churn">
+    <div class="wrap">
+      <h2>Take 100 phone customers on unlimited data who barely use it. How many leave?</h2>
+      <form class="guess">
+        <label for="guess">Your guess</label>
+        <output for="guess">50</output>
+        <input id="guess" type="range" min="0" max="100" value="50" autocomplete="off">
+        <button type="submit" class="button">Check my guess</button>
+      </form>
+      <noscript><p>About 35 do. On a limited plan it is about 12.</p></noscript>
+      <div class="answer" hidden>
+        <p class="verdict" role="status" tabindex="-1"></p>
+        <ul class="lanes">
+          <li class="yours"><span>Your guess</span><i></i><b></b></li>
+          <li style="--v:34.7"><span>Unlimited plan</span><i></i><b>34.7%</b></li>
+          <li style="--v:12.3"><span>Limited plan</span><i></i><b>12.3%</b></li>
+        </ul>
+        <p>Both groups used under 5&nbsp;GB a month. I found the gap in a Power BI churn report on 6,687 telecom customers. My recommendation was to find those light users and move them to a plan that fits. <a href="https://github.com/RayanFarahani/PowerBI_customer_churn">Open the churn project</a></p>
       </div>
-
-      <div class="hero-container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-dot" aria-hidden="true"></span>
-            Available for opportunities
-          </div>
-          <h1 class="hero-name" style="font-size: clamp(2rem, 4vw, 3.2rem);">
-          I help teams <span class="gradient-text"> trust their data and cut manual work.</span>
-          </h1>
-          <p class="hero-byline">Business Solutions Analyst | Power BI, SQL, UAT &amp; Data Validation | UNSW Sydney</p>
-
-          <div class="hero-title-wrapper">
-            <span class="hero-title-static">Focus →</span>
-            <span class="hero-title-typed" id="typedText"></span>
-            <span class="typed-cursor">|</span>
-          </div>
-
-          <p class="hero-description">
-            Business requirements can be misunderstood, UAT can be rushed, and dashboards can go live before people trust the numbers. I help teams close that gap. At UNSW I process and reconcile international student data across StudyLink, SIMS and PRISMS, and I have supported the StudyLink rollout with around 40 UAT scenarios.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="#demos" class="btn btn-primary">
-              <span>Try my AI demos</span>
-              <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="#projects" class="btn btn-ghost">
-              <span>View projects</span>
-              <i class="fas fa-briefcase"></i>
-            </a>
-          </div>
-
-          <div class="hero-social">
-            <a href="https://www.linkedin.com/in/ryanfarahani/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/RayanFarahani" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="mailto:ryanhfarahani@gmail.com" aria-label="Email" class="social-link">
-              <i class="fas fa-envelope"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-image-wrapper">
-            <div class="hero-image-ring"></div>
-            <div class="hero-image-ring ring-2"></div>
-            <img src="images/profile1.jpg" alt="Ryan Farahani" class="hero-photo" width="300" height="300">
-            <div class="hero-floating-card card-1"><i class="fas fa-chart-line"></i><span>Analytics</span></div>
-            <div class="hero-floating-card card-2"><i class="fas fa-bolt"></i><span>Automation</span></div>
-            <div class="hero-floating-card card-3"><i class="fab fa-microsoft"></i><span>Power Platform</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="scroll-indicator" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
-
-    <section class="stats-bar">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <span class="stat-number" data-target="15">15</span><span class="stat-suffix">+</span>
-            <span class="stat-label">Projects Completed</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="5">5</span><span class="stat-suffix">+</span>
-            <span class="stat-label">AI Models Deployed</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="10">10</span><span class="stat-suffix">+</span>
-            <span class="stat-label">Dashboards Built</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="5">5</span><span class="stat-suffix">+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="demos" class="demos-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fas fa-rocket"></i> Try it live</span>
-          <h2 class="section-title">Try My AI</h2>
-          <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center;">
-            Image captioning, hand-tracking drawing, and document Q&A. Built and deployed with no sign-up required.
-          </p>
-        </div>
-
-        <div class="demo-block" id="image-captioning">
-          <h3 class="demo-block-title"><i class="fas fa-image"></i> Visual Assistance Image Captioning</h3>
-          <p class="demo-block-desc">FastAPI inference service. Upload an image to generate a natural language caption.</p>
-          
-          <div class="demo-instructions-box">
-            <p><strong>Model Details:</strong> Custom built architecture combining <strong>EfficientNetB0</strong> for feature extraction and <strong>GPT-2</strong> for text generation. Developed specifically to assist visually impaired individuals with daily life navigation.</p>
-            <p><strong>Instructions:</strong> For testing, please upload images belonging to the following categories:</p>
-            <div class="demo-category-scroll">
-              ATM &middot; ATM queue &middot; ATM use &middot; Construction &middot; bench &middot; bus &middot; chem &middot; church &middot; door &middot; eurofifty &middot; eurofive &middot; euroten &middot; eurotwenty &middot; eurotwohundred &middot; food_street &middot; greensig &middot; lift &middot; luas &middot; luas_pp &middot; music &middot; play &middot; playing &middot; poundfifty &middot; poundfive &middot; poundten &middot; poundtwenty &middot; push &middot; redsig &middot; stairsdown &middot; stairsup &middot; tactile &middot; trash &middot; wait &middot; wallet &middot; washroom &middot; wetfloor
-            </div>
-          </div>
-
-          <div class="demo-card demo-card-caption">
-            <div class="demo-card-inner">
-              <input type="file" id="captionImageInput" accept="image/*" class="demo-file-input">
-              <img id="captionImagePreview" alt="Preview" class="demo-preview" style="display:none;">
-            </div>
-            <div class="demo-card-actions" style="border-left: 1px solid #334155;">
-              <button class="btn btn-primary" id="captionSubmitBtn">
-                <span>Generate Caption</span>
-                <i class="fas fa-magic"></i>
-              </button>
-              <p id="captionStatus" class="demo-status"></p>
-              <p id="captionResult" class="demo-result"></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-block" id="finger-drawer">
-          <h3 class="demo-block-title"><i class="fas fa-hand-paper"></i> Finger Drawer</h3>
-          <p class="demo-block-desc">
-            Draw in the air with your index finger using hand tracking. Ported from my <a href="https://github.com/RayanFarahani/Finger-drawer" target="_blank" rel="noopener noreferrer" style="color: #3b82f6;">Finger-drawer</a> project and running directly in your browser.
-          </p>
-
-          <div class="finger-drawer-instructions" id="fdInstructions">
-            <div class="fd-instructions-content">
-              <i class="fas fa-hand-paper fd-instructions-icon"></i>
-              <h4>How to Use Finger Drawer</h4>
-              <ol class="fd-instructions-list">
-                <li><strong>Open your hand:</strong> Keep your hand open with fingers extended</li>
-                <li><strong>Move your index finger:</strong> The tip of your index finger acts as the brush</li>
-                <li><strong>Close your fist:</strong> Make a fist to stop drawing and lift your hand</li>
-                <li><strong>Use controls:</strong> Change colors or adjust brush size</li>
-                <li><strong>Clear:</strong> Click "Clear" to erase your drawing</li>
-              </ol>
-              <p class="fd-instructions-note"><i class="fas fa-info-circle"></i> Camera access will be requested when you start. Make sure you are in a well-lit area.</p>
-              <button type="button" class="btn btn-primary fd-activate-btn" id="fdActivate">
-                <i class="fas fa-play"></i>
-                <span>Start Drawing</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="finger-drawer-wrap" id="fdWrap" style="display:none;">
-            <div class="finger-drawer-view">
-              <video id="fdVideo" class="fd-video" playsinline muted></video>
-              <canvas id="fdCanvas" class="fd-canvas"></canvas>
-              <div class="fd-overlay-status" id="fdStatus">Loading...</div>
-            </div>
-            <div class="finger-drawer-controls">
-              <button type="button" class="fd-btn fd-btn-clear" id="fdClear" title="Clear canvas"><i class="fas fa-eraser"></i> Clear</button>
-              <span class="fd-color-label">Color:</span>
-              <button type="button" class="fd-btn fd-color" data-color="r" title="Red" style="background:#ef4444;"></button>
-              <button type="button" class="fd-btn fd-color" data-color="g" title="Green" style="background:#22c55e;"></button>
-              <button type="button" class="fd-btn fd-color" data-color="b" title="Blue" style="background:#3b82f6;"></button>
-              <span class="fd-size-label">Brush:</span>
-              <button type="button" class="fd-btn fd-size" data-dir="-"><i class="fas fa-minus"></i></button>
-              <span class="fd-size-val" id="fdBrushSize">5</span>
-              <button type="button" class="fd-btn fd-size" data-dir="+"><i class="fas fa-plus"></i></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-block demo-block-docmind" id="docmind-demo">
-          <h3 class="demo-block-title"><i class="fas fa-brain"></i> DocMind AI</h3>
-          <p class="demo-block-desc">
-            Upload up to 5 files (PDF, TXT, DOCX, CSV, XLSX, images) and chat with your documents. Powered by RAG, ChromaDB, and Mistral-7B, running live on Hugging Face.
-          </p>
-
-          <div class="docmind-section" aria-label="DocMind AI demo" style="padding: 0; background: transparent; box-shadow: none;">
-            <div class="dm-card" style="margin-top: 32px;">
-              <div class="dm-panel dm-left">
-                <div class="dm-status" id="dmStatus">
-                  <span class="dm-status-dot idle"></span>
-                  <span class="dm-status-text">No document loaded</span>
-                </div>
-
-                <div class="dm-doc-list" id="dmDocList" style="display:none;">
-                  <div class="dm-doc-list-header">
-                    <div class="dm-doc-count-wrap">
-                      <span class="dm-doc-count-badge" id="dmDocCount">0 / 5</span>
-                      <span class="dm-doc-count-label">documents loaded</span>
-                    </div>
-                    <button class="dm-clear-all-btn" id="dmClearAll" title="Remove all documents">
-                      <i class="fas fa-trash-alt"></i> Clear All
-                    </button>
-                  </div>
-                  <div class="dm-doc-items" id="dmDocItems"></div>
-                  <div class="dm-doc-total" id="dmDocTotal"></div>
-                </div>
-
-                <div class="dm-upload-zone" id="dmUploadZone">
-                  <input type="file" id="dmFileInput" accept=".pdf,.txt,.doc,.docx,.csv,.xlsx,.xls,.jpg,.jpeg,.png,.webp" multiple hidden>
-                  <div class="dm-upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-                  <p class="dm-upload-title" id="dmUploadTitle">Drop your files here</p>
-                  <p class="dm-upload-sub" id="dmUploadSub">Up to 5 files &middot; PDF, TXT, DOCX, CSV, XLSX, JPG/PNG/WEBP</p>
-                  <button class="dm-upload-btn">
-                    <i class="fas fa-folder-open"></i> Browse Files
-                  </button>
-                </div>
-
-                <div class="dm-max-reached" id="dmMaxReached" style="display:none;">
-                  <i class="fas fa-exclamation-circle"></i>
-                  Maximum 5 files reached. Remove a file to upload more.
-                </div>
-
-                <div class="dm-or"><span>or try a sample question</span></div>
-
-                <div class="dm-samples">
-                  <button class="dm-sample-btn" data-q="What are the main topics covered in these documents?"><i class="fas fa-list"></i> Main topics</button>
-                  <button class="dm-sample-btn" data-q="Summarize the key findings or conclusions."><i class="fas fa-compress-alt"></i> Summarize</button>
-                  <button class="dm-sample-btn" data-q="What recommendations are made?"><i class="fas fa-lightbulb"></i> Recommendations</button>
-                  <button class="dm-sample-btn" data-q="What data or evidence is presented?"><i class="fas fa-chart-bar"></i> Evidence</button>
-                </div>
-
-                <div class="dm-tech">
-                  <span class="dm-tech-label">Powered by</span>
-                  <div class="dm-tech-pills">
-                    <span>LangChain</span>
-                    <span>ChromaDB</span>
-                    <span>Mistral-7B</span>
-                    <span>FastAPI</span>
-                    <span>HuggingFace</span>
-                  </div>
-                </div>
-
-                <a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai" target="_blank" rel="noopener noreferrer" class="dm-external-link">
-                  <i class="fas fa-external-link-alt"></i>
-                  Open full app on HuggingFace
-                </a>
-              </div>
-
-              <div class="dm-panel dm-right">
-                <div class="dm-chat-header">
-                  <div class="dm-chat-avatar"><i class="fas fa-brain"></i></div>
-                  <div>
-                    <div class="dm-chat-name">DocMind AI</div>
-                    <div class="dm-chat-sub" id="dmChatSub">Ready to analyze your documents</div>
-                  </div>
-                  <div class="dm-thinking" id="dmThinking"><span></span><span></span><span></span></div>
-                </div>
-
-                <div class="dm-messages" id="dmMessages">
-                  <div class="dm-msg dm-msg-ai">
-                    <div class="dm-msg-avatar"><i class="fas fa-brain"></i></div>
-                    <div class="dm-msg-content">
-                      <div class="dm-msg-bubble">
-                        👋 Hi! I am <strong>DocMind AI</strong>, a RAG powered assistant built by Ryan.<br><br>
-                        Upload up to <strong>5 files</strong> (PDF, TXT, DOCX, CSV, XLSX, images) on the left, then ask me anything.
-                        I will retrieve the most relevant sections and give you accurate, grounded answers.
-                      </div>
-                      <div class="dm-msg-meta">DocMind AI &middot; Just now</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="dm-input-area">
-                  <div class="dm-input-wrap">
-                    <textarea id="dmInput" class="dm-input" placeholder="Upload documents first, then ask anything..." rows="1" disabled></textarea>
-                    <button class="dm-send-btn" id="dmSendBtn" disabled><i class="fas fa-paper-plane"></i></button>
-                  </div>
-                  <div class="dm-input-hint">
-                    <i class="fas fa-shield-alt"></i> Answers are grounded in your documents only to prevent hallucinations.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="projects" class="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fas fa-folder-open"></i> My work</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle" style="margin-left: auto; margin-right: auto; text-align: center; max-width: 720px;">
-            A mix of analytics delivery, workflow automation, and applied AI. These projects mirror the type of work I have shipped in real organisations: clear metrics, strong data models, and practical automation.
-          </p>
-        </div>
-
-        <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all"><i class="fas fa-layer-group"></i> All</button>
-          <button class="filter-btn" data-filter="python"><i class="fab fa-python"></i> Python</button>
-          <button class="filter-btn" data-filter="sql"><i class="fas fa-database"></i> SQL</button>
-          <button class="filter-btn" data-filter="powerbi"><i class="fas fa-chart-bar"></i> Power BI</button>
-          <button class="filter-btn" data-filter="ai"><i class="fas fa-robot"></i> AI / ML</button>
-        </div>
-
-        <div class="projects-grid">
-          <div class="project-card" data-category="python">
-            <div class="project-image">
-              <img src="images/domain.jpg" alt="Sydney real estate machine learning project">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://github.com/RayanFarahani/real-estate-ml-predictions" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fab fa-github"></i> View Repository
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge python-badge">Python</span>
-            </div>
-            <div class="project-info">
-              <h3>Sydney Real Estate ML (Regression + Classification)</h3>
-              <p>
-                End-to-end ML workflow for Sydney property data: regression to estimate sale price and classification to predict property type. Built with feature engineering, rigorous evaluation, and an ensemble of gradient boosted models for robust performance.
-              </p>
-              <div class="project-tech">
-                <span>Python</span>
-                <span>Pandas</span>
-                <span>XGBoost</span>
-                <span>LightGBM</span>
-                <span>Scikit-learn</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://github.com/RayanFarahani/real-estate-ml-predictions" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Repository</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="powerbi">
-            <div class="project-image">
-              <img src="images/LGNSW.jpg" alt="NSW Councils Financial Report Dashboard">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://github.com/RayanFarahani/PowerBI_NSW_Councils_Financial_report" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fab fa-github"></i> View Project
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge powerbi-badge">Power BI</span>
-            </div>
-            <div class="project-info">
-              <h3>NSW Councils Financial Performance Dashboard</h3>
-              <p>
-                Interactive Power BI report analyzing revenue, expenses, and financial health across NSW local councils. Built to uncover spending patterns, funding structures, and long-term sustainability indicators.
-              </p>
-              <div class="project-tech">
-                <span>Power BI</span>
-                <span>DAX</span>
-                <span>Data Modeling</span>
-                <span>Financial Analysis</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://github.com/RayanFarahani/PowerBI_NSW_Councils_Financial_report" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="powerbi">
-            <div class="project-image">
-              <img src="images/customer churn.jpg" alt="Customer Churn Analysis Dashboard">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://github.com/RayanFarahani/PowerBI_customer_churn" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fab fa-github"></i> View Project
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge powerbi-badge">Power BI</span>
-            </div>
-            <div class="project-info">
-              <h3>Customer Churn Analysis Dashboard</h3>
-              <p>
-                Built a churn analysis dashboard to identify at-risk customers, retention drivers, and revenue impact. Includes segmentation analysis, KPI tracking, and interactive filtering for decision makers.
-              </p>
-              <div class="project-tech">
-                <span>Power BI</span>
-                <span>DAX</span>
-                <span>Data Cleaning</span>
-                <span>KPI Design</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://github.com/RayanFarahani/PowerBI_customer_churn" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="python">
-            <div class="project-image">
-              <img src="images/commbank.jpg" alt="Bank Marketing Analysis">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://github.com/RayanFarahani/Bank_marketing_analysis/tree/main" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fab fa-github"></i> View Project
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge python-badge">Python</span>
-            </div>
-            <div class="project-info">
-              <h3>Bank Marketing Analysis</h3>
-              <p>
-                Cleaned and prepared a bank marketing dataset, applied feature encoding, then trained and evaluated a Logistic Regression model. Reported results using a confusion matrix and achieved solid test accuracy.
-              </p>
-              <div class="project-tech">
-                <span>Pandas</span>
-                <span>NumPy</span>
-                <span>Scikit-learn</span>
-                <span>One-Hot Encoding</span>
-                <span>Logistic Regression</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://github.com/RayanFarahani/Bank_marketing_analysis/tree/main" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="images/Screenshot 2026-03-07 at 02.45.48.png" alt="Sea Turtle Image Segmentation">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://github.com/RayanFarahani/SeaTurtleID2022" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fab fa-github"></i> View Project
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge ai-badge">AI / ML</span>
-            </div>
-            <div class="project-info">
-              <h3>Sea Turtle Image Segmentation</h3>
-              <p>
-                Designed and evaluated deep learning segmentation models for sea turtle detection. Compared baseline U-Net with attention enhanced U-Net + CBAM to measure performance improvements in pixel level classification.
-              </p>
-              <div class="project-tech">
-                <span>PyTorch</span>
-                <span>U-Net</span>
-                <span>CBAM</span>
-                <span>Computer Vision</span>
-                <span>Segmentation</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://github.com/RayanFarahani/SeaTurtleID2022" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="images/RAG.jpg" alt="DocMind AI - RAG Document Assistant">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fas fa-external-link-alt"></i> Live App
-                  </a>
-                  <a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai/tree/main" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                    <i class="fab fa-github"></i> Source Code
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge ai-badge">AI / ML</span>
-            </div>
-            <div class="project-info">
-              <h3>DocMind AI: Multi-Document RAG</h3>
-              <p>
-                Production ready RAG system that lets users upload multiple documents and ask grounded questions. It uses semantic search with MMR retrieval and a local Mistral 7B backend for accurate answers.
-              </p>
-              <div class="project-tech">
-                <span>LangChain</span>
-                <span>ChromaDB</span>
-                <span>Mistral-7B</span>
-                <span>FastAPI</span>
-                <span>HuggingFace</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live App
-                </a>
-                <a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai/tree/main" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="images/image captioning.png" alt="Image Captioning API">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://huggingface.co/spaces/Ryanfafa/image_captioning_model" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fas fa-external-link-alt"></i> Live App
-                  </a>
-                  <a href="https://huggingface.co/spaces/Ryanfafa/image_captioning_model/tree/main" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                    <i class="fab fa-github"></i> Source Code
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge ai-badge">AI / ML</span>
-            </div>
-            <div class="project-info">
-              <h3>Visual Assistance Image Captioning</h3>
-              <p>
-                Complete image captioning pipeline deployed as a FastAPI service on Hugging Face. It combines EfficientNetB0 for vision and GPT-2 for language to generate clear descriptions that help visually impaired individuals.
-              </p>
-              <div class="project-tech">
-                <span>FastAPI</span>
-                <span>PyTorch</span>
-                <span>EfficientNetB0</span>
-                <span>GPT-2</span>
-                <span>HuggingFace</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://huggingface.co/spaces/Ryanfafa/image_captioning_model" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live App
-                </a>
-                <a href="https://huggingface.co/spaces/Ryanfafa/image_captioning_model/tree/main" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="images/LLM-Embeddings.png" alt="Review Similarity Search">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://huggingface.co/spaces/Ryanfafa/review-similarity" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fas fa-external-link-alt"></i> Live App
-                  </a>
-                  <a href="https://huggingface.co/spaces/Ryanfafa/review-similarity/tree/main" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                    <i class="fab fa-github"></i> Source Code
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge ai-badge">AI / ML</span>
-            </div>
-            <div class="project-info">
-              <h3>Review Similarity: Semantic Search</h3>
-              <p>
-                Semantic similarity search over e-commerce reviews using sentence transformers. Type any review and instantly retrieve the most similar feedback along with topic tags. Runs fully locally with no API keys required.
-              </p>
-              <div class="project-tech">
-                <span>Sentence-Transformers</span>
-                <span>Embeddings</span>
-                <span>Cosine Similarity</span>
-                <span>Gradio</span>
-                <span>NLP</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://huggingface.co/spaces/Ryanfafa/review-similarity" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live App
-                </a>
-                <a href="https://huggingface.co/spaces/Ryanfafa/review-similarity/tree/main" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card" data-category="ai">
-            <div class="project-image">
-              <img src="images/n8n.png" alt="n8n RAG Automation">
-              <div class="project-overlay">
-                <div class="overlay-content">
-                  <a href="https://huggingface.co/spaces/Ryanfafa/n8n_RAG" target="_blank" rel="noopener noreferrer" class="overlay-btn primary">
-                    <i class="fas fa-external-link-alt"></i> Live Space
-                  </a>
-                  <a href="https://huggingface.co/spaces/Ryanfafa/n8n_RAG/tree/main" target="_blank" rel="noopener noreferrer" class="overlay-btn">
-                    <i class="fab fa-github"></i> Source Code
-                  </a>
-                </div>
-              </div>
-              <span class="project-badge ai-badge">AI / ML</span>
-            </div>
-            <div class="project-info">
-              <h3>n8n RAG: Automated Support Workflow</h3>
-              <p>
-                Built an n8n based Retrieval Augmented Generation workflow for customer support. It ingests a knowledge base, stores vectors, retrieves relevant context, and drafts grounded replies. Deployed as a containerized Space for easy sharing.
-              </p>
-              <div class="project-tech">
-                <span>n8n</span>
-                <span>RAG</span>
-                <span>pgvector</span>
-                <span>Embeddings</span>
-                <span>Automation</span>
-              </div>
-              <div class="project-links-mobile">
-                <a href="https://huggingface.co/spaces/Ryanfafa/n8n_RAG" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live
-                </a>
-                <a href="https://huggingface.co/spaces/Ryanfafa/n8n_RAG/tree/main" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-github"></i> Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="about">
-      <div class="about-bg">
-        <div class="about-orb about-orb-1"></div>
-        <div class="about-orb about-orb-2"></div>
-        <div class="about-orb about-orb-3"></div>
-        <div class="about-grid"></div>
-      </div>
-      <div class="container about-container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fas fa-user"></i> Get to know me</span>
-          <h2 class="section-title">About Me</h2>
-        </div>
-        <div class="about-inner">
-          <div class="about-text-col">
-            <div class="about-text">
-              <p class="about-lead">
-                I am a <strong>Business Solutions Analyst</strong> based in <strong>Sydney, NSW</strong>, with experience in workflow analysis, data validation, <strong>User Acceptance Testing</strong>, <strong>Power BI</strong> reporting and process automation. I hold a <strong>Master of Information Technology</strong> from UNSW (2023 to 2025).
-              </p>
-              <p>
-                Earlier, at Golrang Industrial Group, I built 9 Power BI dashboards for 45+ weekly users and consolidated 3 manual reports into 1 leadership dashboard, saving approximately 10 hours a month.
-              </p>
-              <p>
-                At <strong>UNSW</strong> (October 2023 to present) I reconcile application data across StudyLink, SIMS and PRISMS, was StudyLink Admissions Processing Champion, designed and ran around 40 UAT scenarios and reported nine defects, and built a Python and Power Automate prototype with an estimated 15% workload reduction. I also delivered AI and automation training to 200+ staff and co-authored research published at <strong>IVCNZ 2025</strong> on improving domain generalisation for medical imaging models.
-              </p>
-            </div>
-            <div class="about-details">
-              <div class="detail-card">
-                <div class="detail-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                  <span class="detail-label">Location</span>
-                  <span class="detail-value">Sydney, NSW, Australia</span>
-                </div>
-              </div>
-              <div class="detail-card">
-                <div class="detail-icon"><i class="fas fa-graduation-cap"></i></div>
-                <div>
-                  <span class="detail-label">Education</span>
-                  <span class="detail-value">Master of Information Technology, UNSW</span>
-                </div>
-              </div>
-              <div class="detail-card">
-                <div class="detail-icon status-icon"><i class="fas fa-circle"></i></div>
-                <div>
-                  <span class="detail-label">Status</span>
-                  <span class="detail-value">Open to opportunities</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-tech-col">
-            <div class="tech-orbit">
-              <div class="orbit-center"><span>Core<br>Stack</span></div>
-              <div class="orbit-ring ring-1">
-                <div class="orbit-item" style="--angle: 0deg;"><i class="fab fa-python"></i></div>
-                <div class="orbit-item" style="--angle: 90deg;"><i class="fas fa-database"></i></div>
-                <div class="orbit-item" style="--angle: 180deg;"><i class="fas fa-chart-bar"></i></div>
-                <div class="orbit-item" style="--angle: 270deg;"><i class="fas fa-robot"></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag"><i class="fas fa-code"></i> What I use</span>
-          <h2 class="section-title">Skills &amp; Tools</h2>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card" data-color="blue">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrapper blue"><i class="fab fa-python"></i></div>
-              <h3>Python</h3>
-            </div>
-            <p class="skill-description">Data analysis, APIs, app deployment, and modeling</p>
-            <div class="skill-tags">
-              <span><img src="https://cdn.simpleicons.org/pandas" alt="Pandas"> Pandas</span>
-              <span><img src="https://cdn.simpleicons.org/numpy" alt="NumPy"> NumPy</span>
-              <span><img src="https://cdn.simpleicons.org/scikitlearn" alt="Scikit-learn"> Scikit-learn</span>
-              <span><img src="https://cdn.simpleicons.org/streamlit" alt="Streamlit"> Streamlit</span>
-              <span><img src="https://cdn.simpleicons.org/fastapi" alt="FastAPI"> FastAPI</span>
-              <span><img src="https://cdn.simpleicons.org/gradio" alt="Gradio"> Gradio</span>
-            </div>
-            <div class="skill-level"><div class="skill-level-bar" data-width="92"></div></div>
-          </div>
-
-          <div class="skill-card" data-color="green">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrapper green"><i class="fas fa-database"></i></div>
-              <h3>SQL &amp; Databases</h3>
-            </div>
-            <p class="skill-description">Relational architecture, vector storage, and data pipelines</p>
-            <div class="skill-tags">
-              <span><img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL"> PostgreSQL</span>
-              <span><i class="fas fa-vector-square" style="color: #475569;"></i> pgvector</span>
-              <span><img src="https://cdn.simpleicons.org/mysql" alt="MySQL"> MySQL</span>
-              <span><i class="fas fa-database" style="color: #FF4F4B;"></i> ChromaDB</span>
-              <span><i class="fas fa-table" style="color: #475569;"></i> CTEs &amp; Window Functions</span>
-            </div>
-            <div class="skill-level"><div class="skill-level-bar" data-width="88"></div></div>
-          </div>
-
-          <div class="skill-card" data-color="amber">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrapper amber"><i class="fas fa-chart-bar"></i></div>
-              <h3>Power BI</h3>
-            </div>
-            <p class="skill-description">Executive dashboards, dimensional modelling, and decision-ready KPIs</p>
-            <div class="skill-tags">
-              <span><i class="fas fa-chart-bar" style="color: #F2C811; font-size: 16px;"></i> Power BI</span>
-              <span><i class="fas fa-calculator" style="color: #475569;"></i> DAX</span>
-              <span><i class="fas fa-bolt" style="color: #475569;"></i> Power Query</span>
-              <span><i class="fas fa-project-diagram" style="color: #475569;"></i> Data Modeling</span>
-              <span><i class="fas fa-chart-pie" style="color: #475569;"></i> Dashboards</span>
-            </div>
-            <div class="skill-level"><div class="skill-level-bar" data-width="85"></div></div>
-          </div>
-
-          <div class="skill-card" data-color="purple">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrapper purple"><i class="fas fa-robot"></i></div>
-              <h3>AI / ML</h3>
-            </div>
-            <p class="skill-description">Deep learning, NLP, RAG, and Computer Vision</p>
-            <div class="skill-tags">
-              <span><img src="https://cdn.simpleicons.org/pytorch" alt="PyTorch"> PyTorch</span>
-              <span><img src="https://cdn.simpleicons.org/tensorflow" alt="TensorFlow"> TensorFlow</span>
-              <span><i class="fas fa-brain" style="color: #475569;"></i> RAG &amp; LLMs</span>
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/langchain.svg" alt="LangChain" width="16" height="16" loading="lazy" decoding="async"> LangChain</span>
-              <span><img src="https://cdn.simpleicons.org/huggingface" alt="HuggingFace"> HuggingFace</span>
-              <span><i class="fas fa-eye" style="color: #475569;"></i> Computer Vision</span>
-            </div>
-            <div class="skill-level"><div class="skill-level-bar" data-width="90"></div></div>
-          </div>
-
-          <div class="skill-card" data-color="slate">
-            <div class="skill-card-header">
-              <div class="skill-icon-wrapper slate"><i class="fas fa-cloud"></i></div>
-              <h3>Power Platform &amp; Automation</h3>
-            </div>
-            <p class="skill-description">Low-code workflow automation plus cloud deployment patterns</p>
-            <div class="skill-tags">
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/microsoft.svg" alt="Microsoft" width="16" height="16" loading="lazy" decoding="async"> Power Platform</span>
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/powerautomate.svg" alt="Power Automate" width="16" height="16" loading="lazy" decoding="async"> Power Automate</span>
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/n8n.svg" alt="n8n" width="16" height="16" loading="lazy" decoding="async"> n8n</span>
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/microsoftazure.svg" alt="Microsoft Azure" width="16" height="16" loading="lazy" decoding="async"> Azure</span>
-              <span><img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/amazonaws.svg" alt="Amazon Web Services" width="16" height="16" loading="lazy" decoding="async"> AWS</span>
-              <span><i class="fas fa-network-wired" style="color: #475569;"></i> APIs &amp; Webhooks</span>
-            </div>
-            <div class="skill-level"><div class="skill-level-bar" data-width="86"></div></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-  (function () {
-    var MAX_FILES  = 5;
-    var SPACE_ROOT = 'https://ryanfafa-docmind-ai.hf.space';
-
-    var API_CANDIDATES = [
-      SPACE_ROOT + '/api',
-      SPACE_ROOT + '/_stcore/proxy/7861',
-      SPACE_ROOT + '/proxy/7861',
-      SPACE_ROOT
-    ];
-
-    var API_BASE = null;
-
-    var documents     = []; 
-    var totalChunks   = 0;
-    var isThinking    = false;
-    var isUploading   = false;
-
-    var fileInput    = document.getElementById('dmFileInput');
-    var uploadZone   = document.getElementById('dmUploadZone');
-    var uploadTitle  = document.getElementById('dmUploadTitle');
-    var uploadSub    = document.getElementById('dmUploadSub');
-    var maxReached   = document.getElementById('dmMaxReached');
-    var docList      = document.getElementById('dmDocList');
-    var docItems     = document.getElementById('dmDocItems');
-    var docCount     = document.getElementById('dmDocCount');
-    var docTotal     = document.getElementById('dmDocTotal');
-    var clearAllBtn  = document.getElementById('dmClearAll');
-    var statusDot    = document.querySelector('.dm-status-dot');
-    var statusText   = document.querySelector('.dm-status-text');
-    var messagesEl   = document.getElementById('dmMessages');
-    var input        = document.getElementById('dmInput');
-    var sendBtn      = document.getElementById('dmSendBtn');
-    var thinking     = document.getElementById('dmThinking');
-    var chatSub      = document.getElementById('dmChatSub');
-    var sampleBtns   = document.querySelectorAll('.dm-sample-btn');
-
-    var TYPE_MAP = {
-      '.pdf':  { cls: 'pdf',   icon: 'fa-file-pdf',   label: 'PDF' },
-      '.txt':  { cls: 'text',  icon: 'fa-file-alt',   label: 'TXT' },
-      '.docx': { cls: 'docx',  icon: 'fa-file-word',  label: 'DOCX' },
-      '.doc':  { cls: 'docx',  icon: 'fa-file-word',  label: 'DOC' },
-      '.csv':  { cls: 'csv',   icon: 'fa-file-csv',   label: 'CSV' },
-      '.xlsx': { cls: 'excel', icon: 'fa-file-excel', label: 'XLSX' },
-      '.xls':  { cls: 'excel', icon: 'fa-file-excel', label: 'XLS' },
-      '.jpg':  { cls: 'image', icon: 'fa-file-image', label: 'IMG' },
-      '.jpeg': { cls: 'image', icon: 'fa-file-image', label: 'IMG' },
-      '.png':  { cls: 'image', icon: 'fa-file-image', label: 'IMG' },
-      '.webp': { cls: 'image', icon: 'fa-file-image', label: 'IMG' }
-    };
-
-    function getTypeInfo(filename) {
-      var ext = (filename.match(/\.[^.]+$/) || [''])[0].toLowerCase();
-      return TYPE_MAP[ext] || { cls: 'text', icon: 'fa-file', label: ext.replace('.', '').toUpperCase() };
-    }
-
-    function setStatus(state, text) {
-      statusDot.className = 'dm-status-dot ' + state;
-      statusText.textContent = text;
-    }
-
-    function docLoaded() { return documents.length > 0; }
-
-    function setThinking(active) {
-      isThinking = active;
-      thinking.classList.toggle('active', active);
-      sendBtn.disabled = active || !docLoaded();
-      input.disabled   = active || !docLoaded();
-      chatSub.textContent = active
-        ? 'Thinking...'
-        : (docLoaded() ? 'Documents loaded \u00b7 Ask anything' : 'Ready to analyze your documents');
-    }
-
-    function addMessage(role, content, sources) {
-      sources = sources || [];
-      var isAI    = role === 'ai';
-      var isError = role === 'error';
-      var time    = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      var msgEl = document.createElement('div');
-      msgEl.className = 'dm-msg dm-msg-' + (isAI || isError ? 'ai' : 'user') + (isError ? ' dm-msg-error' : '');
-
-      var avatarIcon  = isAI || isError ? 'fa-brain' : 'fa-user';
-      var authorLabel = isAI ? 'DocMind AI' : isError ? 'Error' : 'You';
-
-      var sourcesHTML = '';
-      if (sources.length > 0) {
-        sourcesHTML = '<div class="dm-sources">' +
-          sources.map(function(s) { return '<span class="dm-source-pill"><i class="fas fa-file-alt"></i>' + s + '</span>'; }).join('') +
-          '</div>';
-      }
-
-      msgEl.innerHTML =
-        '<div class="dm-msg-avatar"><i class="fas ' + avatarIcon + '"></i></div>' +
-        '<div class="dm-msg-content">' +
-          '<div class="dm-msg-bubble">' + content + '</div>' +
-          sourcesHTML +
-          '<div class="dm-msg-meta">' + authorLabel + ' \u00b7 ' + time + '</div>' +
-        '</div>';
-
-      messagesEl.appendChild(msgEl);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      return msgEl;
-    }
-
-    async function fetchWithTimeout(url, opts, timeoutMs) {
-      opts = opts || {};
-      timeoutMs = timeoutMs || 12000;
-      var controller = new AbortController();
-      var t = setTimeout(function() { controller.abort(); }, timeoutMs);
-      try {
-        return await fetch(url, Object.assign({}, opts, { signal: controller.signal }));
-      } finally {
-        clearTimeout(t);
-      }
-    }
-
-    async function discoverApi() {
-      if (API_BASE) return API_BASE;
-      for (var i = 0; i < API_CANDIDATES.length; i++) {
-        var base = API_CANDIDATES[i];
-        try {
-          var resp = await fetchWithTimeout(base + '/health', {}, 6000);
-          if (!resp.ok) continue;
-          var data = await resp.json();
-          if (data && data.status === 'ok') {
-            API_BASE = base;
-            console.log('[DocMind] API found at', base);
-            return base;
-          }
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    function renderDocList() {
-      var count = documents.length;
-
-      if (count === 0) {
-        docList.style.display    = 'none';
-        uploadZone.style.display = 'block';
-        maxReached.style.display = 'none';
-        uploadZone.classList.remove('compact');
-        uploadTitle.textContent = 'Drop your files here';
-        uploadSub.textContent   = 'Up to 5 files \u00b7 PDF, TXT, DOCX, CSV, XLSX, JPG/PNG/WEBP';
-        setStatus('idle', 'No document loaded');
-        input.disabled    = true;
-        sendBtn.disabled  = true;
-        input.placeholder = 'Upload documents first, then ask anything...';
-        chatSub.textContent = 'Ready to analyze your documents';
-        sampleBtns.forEach(function(b) { b.disabled = true; });
-        return;
-      }
-
-      docList.style.display = 'block';
-      docCount.textContent  = count + ' / ' + MAX_FILES;
-      docTotal.textContent  = '\u2713 ' + totalChunks + ' total chunks indexed';
-
-      docItems.innerHTML = '';
-      documents.forEach(function(doc) {
-        var info = getTypeInfo(doc.name);
-        var item = document.createElement('div');
-        item.className = 'dm-doc-item';
-        item.innerHTML =
-          '<div class="dm-doc-item-icon ' + info.cls + '"><i class="fas ' + info.icon + '"></i></div>' +
-          '<div class="dm-doc-item-details">' +
-            '<span class="dm-doc-item-name" title="' + doc.name + '">' + doc.name + '</span>' +
-            '<span class="dm-doc-item-meta">' +
-              '<span class="dm-doc-item-badge ' + info.cls + '">' + info.label + '</span>' +
-              doc.chunks + ' chunks' +
-            '</span>' +
-          '</div>' +
-          '<button class="dm-doc-item-remove" title="Remove ' + doc.name + '">' +
-            '<i class="fas fa-times"></i>' +
-          '</button>';
-
-        var removeBtn = item.querySelector('.dm-doc-item-remove');
-        removeBtn.addEventListener('click', function() { removeDocument(doc.name); });
-
-        docItems.appendChild(item);
-      });
-
-      if (count >= MAX_FILES) {
-        uploadZone.style.display = 'none';
-        maxReached.style.display = 'flex';
-      } else {
-        uploadZone.style.display = 'block';
-        maxReached.style.display = 'none';
-        uploadZone.classList.add('compact');
-        var remaining = MAX_FILES - count;
-        uploadTitle.textContent = 'Add more files';
-        uploadSub.textContent   = remaining + ' slot' + (remaining > 1 ? 's' : '') + ' remaining \u00b7 Drop or browse';
-      }
-
-      setStatus('ready', count + ' document' + (count > 1 ? 's' : '') + ' ready');
-      input.disabled    = false;
-      sendBtn.disabled  = false;
-      input.placeholder = 'Ask anything about your documents...';
-      chatSub.textContent = 'Documents loaded \u00b7 Ask anything';
-      sampleBtns.forEach(function(b) { b.disabled = false; });
-    }
-
-    async function removeDocument(filename) {
-      if (!API_BASE) return;
-      try {
-        var resp = await fetchWithTimeout(
-          API_BASE + '/documents/' + encodeURIComponent(filename),
-          { method: 'DELETE' },
-          15000
-        );
-        if (!resp.ok) {
-          addMessage('error', 'Failed to remove ' + filename + ' (HTTP ' + resp.status + ')');
-          return;
-        }
-        var data = await resp.json();
-        documents = documents.filter(function(d) { return d.name !== filename; });
-        totalChunks = data.total_chunks != null ? data.total_chunks : totalChunks;
-
-        renderDocList();
-        addMessage('ai', 'Removed <strong>' + filename + '</strong>.' +
-          (documents.length > 0 ? ' ' + documents.length + ' file(s) remaining.' : ' Upload new files to continue.'));
-      } catch (err) {
-        addMessage('error', 'Error removing file: ' + err.message);
-      }
-    }
-
-    async function clearAll() {
-      if (API_BASE) {
-        try { await fetchWithTimeout(API_BASE + '/reset', { method: 'POST' }, 20000); } catch (e) {}
-      }
-      documents   = [];
-      totalChunks = 0;
-      API_BASE    = null;
-      renderDocList();
-      addMessage('ai', 'All documents removed. Upload new files to continue.');
-    }
-
-    async function uploadDocuments(fileList) {
-      if (!fileList || fileList.length === 0 || isUploading) return;
-      isUploading = true;
-
-      var remaining = MAX_FILES - documents.length;
-      if (remaining <= 0) {
-        addMessage('error', 'Maximum ' + MAX_FILES + ' files reached. Remove a file to upload more.');
-        isUploading = false;
-        return;
-      }
-
-      var files = Array.prototype.slice.call(fileList, 0, remaining);
-      if (fileList.length > remaining) {
-        addMessage('ai', 'Only uploading ' + remaining + ' of ' + fileList.length + ' files (limit is ' + MAX_FILES + ').');
-      }
-
-      setStatus('loading', 'Connecting to API...');
-
-      var base = await discoverApi();
-      if (!base) {
-        setStatus('error', 'API unreachable');
-        addMessage('error',
-          'Can\'t reach the DocMind API. The HuggingFace Space may be sleeping.' +
-          '<br><br>' +
-          '<a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">Open the Space</a> to wake it up, then refresh this page.'
-        );
-        renderDocList();
-        isUploading = false;
-        return;
-      }
-
-      setStatus('loading', 'Uploading & indexing...');
-
-      var uploaded   = 0;
-      var failedList = [];
-
-      for (var i = 0; i < files.length; i++) {
-        var file = files[i];
-        setStatus('loading', 'Uploading ' + (i + 1) + '/' + files.length + ': ' + file.name);
-
-        try {
-          var formData = new FormData();
-          formData.append('file', file);
-
-          var resp = await fetchWithTimeout(base + '/upload', { method: 'POST', body: formData }, 120000);
-
-          if (!resp.ok) {
-            var detail = 'HTTP ' + resp.status;
-            try {
-              var rt = await resp.text();
-              try { detail = JSON.parse(rt).detail || detail; } catch (e2) {
-                if (rt && rt.length < 300) detail = rt;
-              }
-            } catch (e) {}
-            failedList.push(file.name + ': ' + detail);
-            continue;
-          }
-
-          var data = await resp.json();
-          documents.push({
-            name: data.filename || file.name,
-            file_type: data.file_type || '',
-            chunks: data.chunks || 0
-          });
-          totalChunks = data.total_chunks != null ? data.total_chunks : totalChunks;
-          uploaded++;
-
-        } catch (err) {
-          failedList.push(file.name + ': ' + err.message);
-        }
-      }
-
-      if (uploaded > 0) {
-        addMessage('ai', '\u2705 Indexed <strong>' + uploaded + ' file(s)</strong>.<br>Now ask me anything about your documents.');
-      }
-      if (failedList.length > 0) {
-        addMessage('error', 'Failed to upload:<br>' + failedList.map(function(f) { return '\u2022 ' + f; }).join('<br>'));
-      }
-
-      renderDocList();
-      fileInput.value = '';
-      isUploading = false;
-    }
-
-    async function sendQuery(question) {
-      if (!question.trim() || isThinking || !docLoaded()) return;
-
-      addMessage('user', question);
-      input.value        = '';
-      input.style.height = 'auto';
-      setThinking(true);
-
-      var base = API_BASE;
-      if (!base) {
-        addMessage('error', 'API connection lost. Please re-upload your documents.');
-        setThinking(false);
-        return;
-      }
-
-      try {
-        var resp = await fetchWithTimeout(base + '/query', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: question })
-        }, 60000);
-
-        if (!resp.ok) throw new Error('Request failed: ' + resp.status);
-
-        var data = await resp.json();
-
-        if (data.success) {
-          addMessage('ai', data.answer, data.sources);
-        } else {
-          addMessage('error', 'Something went wrong: ' + (data.error || 'Unknown error'));
-        }
-
-      } catch (err) {
-        addMessage('error',
-          'Connection error: ' + err.message + '.' +
-          '<br><br>' +
-          'If the Space is sleeping, open it to wake it: ' +
-          '<a href="https://huggingface.co/spaces/Ryanfafa/docmind-ai" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">DocMind AI</a>' +
-          '<br>Then refresh and try again.'
-        );
-      } finally {
-        setThinking(false);
-      }
-    }
-
-    fileInput.addEventListener('change', function() {
-      if (fileInput.files && fileInput.files.length) uploadDocuments(fileInput.files);
-    });
-
-    uploadZone.addEventListener('click', function(e) {
-      if (e.target === fileInput) return;
-      fileInput.click();
-    });
-    uploadZone.addEventListener('dragover', function(e) {
-      e.preventDefault();
-      uploadZone.classList.add('dragover');
-    });
-    uploadZone.addEventListener('dragleave', function() { uploadZone.classList.remove('dragover'); });
-    uploadZone.addEventListener('drop', function(e) {
-      e.preventDefault();
-      uploadZone.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files.length) uploadDocuments(e.dataTransfer.files);
-    });
-
-    clearAllBtn.addEventListener('click', function() { clearAll(); });
-    sendBtn.addEventListener('click', function() { sendQuery(input.value); });
-
-    input.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendQuery(input.value);
-      }
-    });
-
-    input.addEventListener('input', function() {
-      input.style.height = 'auto';
-      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
-    });
-
-    sampleBtns.forEach(function(btn) {
-      btn.disabled = true;
-      btn.addEventListener('click', function() {
-        var q = btn.getAttribute('data-q');
-        if (q && docLoaded() && !isThinking) {
-          input.value = q;
-          sendQuery(q);
-        }
-      });
-    });
-
-    renderDocList();
-  })();
-  </script>
-
-  <script type="module">
-  (function() {
-    const activateBtn = document.getElementById('fdActivate');
-    const instructionsEl = document.getElementById('fdInstructions');
-    const wrapEl = document.getElementById('fdWrap');
-    const video = document.getElementById('fdVideo');
-    const canvas = document.getElementById('fdCanvas');
-    const statusEl = document.getElementById('fdStatus');
-    const clearBtn = document.getElementById('fdClear');
-    const brushSizeEl = document.getElementById('fdBrushSize');
-
-    if (!activateBtn || !instructionsEl || !wrapEl || !video || !canvas) {
-      console.error('Finger Drawer: required elements not found');
-      return;
-    }
-
-    const ctx = canvas.getContext('2d');
-    let handLandmarker = null;
-    let stream = null;
-    let drawColor = [34, 197, 94];
-    let brushThickness = 5;
-    let prevX = null, prevY = null;
-    let lastVideoTime = -1;
-    let rafId = null;
-    let isActive = false;
-
-    function setStatus(text) {
-      if (statusEl) statusEl.textContent = text;
-    }
-
-    function isHandOpen(landmarks) {
-      const fingers = [[8, 6], [12, 10], [16, 14], [20, 18]];
-      let openCount = 0;
-      for (const [tipId, pipId] of fingers) {
-        const tip = landmarks[tipId];
-        const pip = landmarks[pipId];
-        if (tip.y < pip.y) openCount++;
-      }
-      return openCount >= 3;
-    }
-
-    function drawFrame() {
-      if (!isActive || !handLandmarker || video.readyState < 2) {
-        if (isActive) rafId = requestAnimationFrame(drawFrame);
-        return;
-      }
-      const now = performance.now();
-      if (lastVideoTime !== video.currentTime) {
-        lastVideoTime = video.currentTime;
-        try {
-          const results = handLandmarker.detectForVideo(video, now);
-          if (results.landmarks && results.landmarks.length > 0) {
-            const landmarks = results.landmarks[0];
-            const open = isHandOpen(landmarks);
-            const w = canvas.width;
-            const h = canvas.height;
-            const x = Math.round(landmarks[8].x * w);
-            const y = Math.round(landmarks[8].y * h);
-            if (open) {
-              setStatus('Drawing');
-              if (prevX != null && prevY != null) {
-                ctx.strokeStyle = 'rgb(' + drawColor[0] + ',' + drawColor[1] + ',' + drawColor[2] + ')';
-                ctx.lineWidth = brushThickness;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(prevX, prevY);
-                ctx.lineTo(x, y);
-                ctx.stroke();
-              }
-              prevX = x;
-              prevY = y;
-            } else {
-              setStatus('Fist to stop');
-              prevX = null;
-              prevY = null;
-            }
-          } else {
-            setStatus('Show your hand');
-            prevX = null;
-            prevY = null;
-          }
-        } catch (e) {}
-      }
-      rafId = requestAnimationFrame(drawFrame);
-    }
-
-    activateBtn.addEventListener('click', async function() {
-      activateBtn.disabled = true;
-      activateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Loading...</span>';
-
-      instructionsEl.style.display = 'none';
-      wrapEl.style.display = 'block';
-
-      await init();
-    });
-
-    clearBtn.addEventListener('click', function() {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      setStatus('Cleared');
-    });
-
-    document.querySelectorAll('.fd-color').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.fd-color').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        const c = btn.getAttribute('data-color');
-        if (c === 'r') drawColor = [239, 68, 68];
-        else if (c === 'g') drawColor = [34, 197, 94];
-        else if (c === 'b') drawColor = [59, 130, 246];
-      });
-    });
-    const defaultGreen = document.querySelector('.fd-color[data-color="g"]');
-    if (defaultGreen) defaultGreen.classList.add('active');
-
-    document.querySelectorAll('.fd-size').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const dir = btn.getAttribute('data-dir');
-        if (dir === '+') brushThickness = Math.min(30, brushThickness + 2);
-        else brushThickness = Math.max(1, brushThickness - 2);
-        if (brushSizeEl) brushSizeEl.textContent = brushThickness;
-      });
-    });
-
-    async function init() {
-      isActive = true;
-      setStatus('Loading model…');
-      try {
-        const { HandLandmarker, FilesetResolver } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.mjs');
-        const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm');
-        handLandmarker = await HandLandmarker.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task' },
-          numHands: 1,
-          runningMode: 'VIDEO'
-        });
-      } catch (e) {
-        setStatus('Model load failed');
-        console.error('Finger Drawer: Error loading MediaPipe:', e);
-        activateBtn.disabled = false;
-        activateBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Retry</span>';
-        return;
-      }
-
-      setStatus('Requesting camera access…');
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
-        video.srcObject = stream;
-        await video.play();
-      } catch (e) {
-        setStatus('Camera access denied');
-        console.error('Finger Drawer: Camera error:', e);
-        activateBtn.disabled = false;
-        activateBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span>Retry</span>';
-        return;
-      }
-
-      const resize = function() {
-        const wrap = video.parentElement;
-        const w = wrap.clientWidth;
-        const h = wrap.clientHeight;
-        canvas.width = w;
-        canvas.height = h;
-        video.width = w;
-        video.height = h;
-      };
-      video.addEventListener('loadedmetadata', resize);
-      resize();
-
-      setStatus('Open hand to draw');
-      lastVideoTime = -1;
-      drawFrame();
-    }
-
-    window.addEventListener('beforeunload', function() {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (stream) stream.getTracks().forEach(function(t) { t.stop(); });
-    });
-  })();
-  </script>
-
-  <section id="contact" class="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag light"><i class="fas fa-paper-plane"></i> Get in touch</span>
-        <h2 class="section-title light">Let's Work Together</h2>
-        <p class="section-subtitle">
-          Open to <strong>Data Analyst</strong>, <strong>Reporting Analyst</strong>, <strong>Business Intelligence Analyst</strong>, <strong>Systems Analyst</strong> and <strong>Business Analyst</strong> roles in Sydney, permanent or contract. Full working rights in Australia (no sponsorship required).
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <a href="mailto:ryanhfarahani@gmail.com" class="contact-card">
-          <div class="contact-icon-wrapper"><i class="fas fa-envelope"></i></div>
-          <h3>Email</h3>
-          <p>ryanhfarahani@gmail.com</p>
-          <span class="contact-action">Send a message <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://www.linkedin.com/in/ryanfarahani/" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon-wrapper linkedin"><i class="fab fa-linkedin-in"></i></div>
-          <h3>LinkedIn</h3>
-          <p>ryanfarahani</p>
-          <span class="contact-action">Connect with me <i class="fas fa-arrow-right"></i></span>
-        </a>
-        <a href="https://github.com/RayanFarahani" target="_blank" rel="noopener noreferrer" class="contact-card">
-          <div class="contact-icon-wrapper github"><i class="fab fa-github"></i></div>
-          <h3>GitHub</h3>
-          <p>RayanFarahani</p>
-          <span class="contact-action">View my repos <i class="fas fa-arrow-right"></i></span>
-        </a>
-      </div>
+      <p class="note">You commit to a number before seeing the real one, so the gap means something to you.</p>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-logo">
-          <span class="logo-bracket">&lt;</span>Ryan<span class="logo-bracket">/&gt;</span>
-        </div>
-        <p class="footer-text">Designed &amp; built by Ryan Farahani &copy; 2026</p>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/ryanfarahani/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/RayanFarahani" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="mailto:ryanhfarahani@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
+  <section class="retail wrap">
+    <div class="text">
+      <h2>Sales fell 4.7%. Find out where.</h2>
+      <p>A three-page Power BI report on an Australian retail scenario: 4,505 sales records worth $3.19&nbsp;million over two years. It is a self-directed project, built so a manager can see what changed and where to act first.</p>
+      <noscript><p>Queensland fell 15.5%, Victoria 12.8% and Western Australia 10.1%. New South Wales grew 4.6%.</p></noscript>
+      <div class="place" role="status"></div>
     </div>
-  </footer>
+    <div class="map" role="group" aria-label="Choose a state or territory"></div>
+    <p class="note">Tiles, not a true map. At real scale the ACT would vanish, and it grew the fastest.</p>
+  </section>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2>Then I do it at work</h2>
 
-  <script src="script.js"></script>
+      <article>
+        <header><h3>UNSW Sydney</h3><p>Admissions Processing Assistant</p><p>October 2023 to now</p></header>
+        <div class="text">
+          <p>I reconcile international student applications across StudyLink, SIMS and PRISMS, and follow mismatches until they are fixed.</p>
+          <p>When StudyLink was rolled out I ran around 40 test scenarios and reported nine defects. I now train colleagues on it, and have taught safe use of AI and automation to 200+ staff.</p>
+          <p>I also built a Python and Power Automate prototype for a repetitive task, with an estimated 15% cut in workload.</p>
+        </div>
+        <figure class="tests">
+          <div class="cells" aria-hidden="true"></div>
+          <figcaption><button type="button">Run the 40 tests</button> <span role="status">Order is illustrative.</span></figcaption>
+        </figure>
+      </article>
+
+      <article>
+        <header><h3>Golrang Industrial Group</h3><p>Data Analyst, Tehran</p><p>August 2021 to May 2023</p></header>
+        <div class="text">
+          <p>I built and looked after nine Power BI dashboards for Finance, HR, Sales and Marketing. 45+ people used them each week.</p>
+          <p>Three manual reports became one leadership dashboard, saving about 10 hours a month. Reworking the data models cut load time from about 50 seconds to 12.</p>
+        </div>
+        <figure class="race">
+          <ul class="lanes">
+            <li><span>Before</span><i></i><b>50 s</b></li>
+            <li><span>After</span><i></i><b>12 s</b></li>
+          </ul>
+          <figcaption><button type="button">Feel the wait</button> <span role="status">Runs in real time.</span></figcaption>
+        </figure>
+      </article>
+
+      <article>
+        <header><h3>Evin Autopart Center</h3><p>Business Data Analyst, internship, Tehran</p><p>May to August 2021</p></header>
+        <div class="text">
+          <p>I replaced manual Excel tracking with a daily Power BI view of stock and sales for the store and operations team.</p>
+        </div>
+      </article>
+      <p class="note">The dark band marks work for employers, so nobody mistakes a project for a job.</p>
+    </div>
+  </section>
+
+  <section class="research wrap">
+    <h2>Research and side projects</h2>
+    <table>
+      <thead class="hidden"><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Link</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lung nodule detection</th><td>Co-authored paper on models that hold up on scans from new sources. Published at IVCNZ 2025.</td><td><a href="https://ieeexplore.ieee.org/document/11281853">Paper<span class="hidden"> on lung nodule detection</span></a></td></tr>
+        <tr><th scope="row">Sydney property prices</th><td>Predicts sale price and property type with XGBoost and LightGBM. UNSW assignment, marked 100%.</td><td><a href="https://github.com/RayanFarahani/real-estate-ml-predictions">Code<span class="hidden"> for Sydney property prices</span></a></td></tr>
+        <tr><th scope="row">Image captioning</th><td>Describes everyday scenes for people with low vision. The demo takes a minute to wake.</td><td><a href="https://huggingface.co/spaces/Ryanfafa/image_captioning_model">Demo<span class="hidden"> of image captioning</span></a></td></tr>
+        <tr><th scope="row">Finger drawing</th><td>Follows your index finger through a webcam and draws the line.</td><td><a href="https://github.com/RayanFarahani/Finger-drawer">Code<span class="hidden"> for finger drawing</span></a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="about wrap" id="about">
+    <img src="images/ryan-farahani.jpg" width="960" height="960" loading="lazy" alt="Ryan Farahani, wearing a black jumper over a white collared shirt">
+    <div>
+      <h2>Dashboards often go live before people trust them.</h2>
+      <div class="text">
+        <p>Requirements get misunderstood and testing gets rushed. I enjoy helping teams close that gap, then making the result easy to read.</p>
+        <p>Most of my work happens in Power BI, SQL, Excel, Python and Power Automate, with Jira and Confluence to track what was tested and what broke.</p>
+        <p>I have a Master of Information Technology from UNSW and a Bachelor of Engineering from the University of Tehran.</p>
+      </div>
+      <p class="note">One typeface, Schibsted Grotesk, in two weights. Size does the rest.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Got a report nobody trusts?</h2>
+      <p>I’m open to data, reporting, BI, systems and business analyst roles in Sydney, permanent or contract. I have full working rights in Australia, with no sponsorship required.</p>
+      <p><a class="email" href="mailto:ryanhfarahani@gmail.com">ryanhfarahani@gmail.com</a></p>
+      <p class="actions"><button type="button" class="button copy">Copy email</button> <a href="https://www.linkedin.com/in/ryanfarahani/">LinkedIn</a> <a href="https://github.com/RayanFarahani">GitHub</a></p>
+      <footer>Council figures come from the councils’ 2024–25 financial statements. All amounts are in Australian dollars.</footer>
+    </div>
+  </section>
+
+  </main>
+
+  <div class="grid" aria-hidden="true"><div class="wrap"></div></div>
 </body>
 </html>
