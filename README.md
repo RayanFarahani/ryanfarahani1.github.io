@@ -5,9 +5,8 @@ Live site: `https://rayanfarahani.com/` (GitHub Pages: `https://ryanfarahani1.gi
 
 ## Highlights
 
-- **Fast, single-page** portfolio (plain HTML/CSS/JS, no build step) deployed via GitHub Pages
-- **Interactive sections**: find the bad records, compare council finances, guess the churn rate, explore sales by state
-- **Design notes** switch that shows the 12-column grid and the reasoning behind each section
+- **Fast, single-page** portfolio (plain HTML/CSS, no build step) deployed via GitHub Pages
+- **Before/after switch** on work results, in CSS with no JavaScript
 - **Automation + analytics positioning** aligned with Rayan’s LinkedIn (Power BI, Power Automate, n8n, Python/SQL, applied AI)
 - **Responsive UI** with accessibility basics (skip link, keyboard control, reduced motion)
 
@@ -15,7 +14,6 @@ Live site: `https://rayanfarahani.com/` (GitHub Pages: `https://ryanfarahani1.gi
 
 - **HTML**: `index.html`
 - **CSS**: `style.css`
-- **JavaScript**: `script.js`
 
 ## Local development
 
